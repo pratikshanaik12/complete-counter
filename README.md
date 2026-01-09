@@ -1,16 +1,38 @@
-# React + Vite
+# 🔢 Counter App with Undo / Redo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React counter application that supports **increment, decrement, reset**, along with **Undo** and **Redo** functionality using state history.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
+- Increment counter
+- Decrement counter (never below 0)
+- Reset counter to 0
+- Undo previous action
+- Redo undone action
+- Undo/Redo buttons auto-disable when unavailable
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🧠 Implementation Overview
+- `count` → current counter value  
+- `undo` → stack storing previous states  
+- `redo` → stack storing undone states  
 
-## Expanding the ESLint configuration
+All state-changing actions go through a shared `commit()` helper:
+- Saves current state to `undo`
+- Clears `redo`
+- Updates `count`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠 Tech Stack
+- React
+- React Hooks (`useState`)
+
+---
+
+## ▶️ Run Locally
+```bash
+npm install
+npm start
